@@ -23,7 +23,9 @@ Las vulnerabilidades **IDOR** (A01:2021 – Broken Access Control | CWE-639) per
 * **Simulador de Ataque (`simular_enumeracion.py`):** Script automatizado que realiza consultas secuenciales sobre distintos valores del parámetro `codigo`.
     * [/src/simular_enumeracion.py](https://github.com/francisco-ovejero/wazuh-SOC-labs/blob/main/idor-enumeration-detection/src/simular_enumeracion.py)
 
-[Estado del Agente Windows en Wazuh Dashboard](https://github.com/francisco-ovejero/wazuh-SOC-labs/blob/main/idor-enumeration-detection/pictures/wazuh-agent%20state.png)
+<p align="center">
+<img width="800" height="350" alt="wazuh-agent state" src="https://github.com/francisco-ovejero/wazuh-SOC-labs/blob/main/idor-enumeration-detection/pictures/wazuh-agent%20state.png" />
+</p>
 
 ---
 
@@ -76,7 +78,10 @@ Archivo con reglas creadas: [rules/local_rules.xml](https://github.com/francisco
 ## 5. Validación y Evidencia en Wazuh Discover
 Al ejecutar `simular_enumeracion.py`, el agente en Windows envía las nuevas líneas de `access.log` al Manager (`192.168.100.40`). Al alcanzarse el umbral de 5 eventos `100010` dentro de 10 segundos, Wazuh genera la alerta `100011` visible en Discover.
 
-[Log completo de regla **100011**](https://github.com/francisco-ovejero/wazuh-SOC-labs/blob/main/idor-enumeration-detection/pictures/100011%20log.png)
+<p align="center">
+<img width="800" height="400" alt="100011 log" src="https://github.com/francisco-ovejero/wazuh-SOC-labs/blob/main/idor-enumeration-detection/pictures/100011%20log.png" />
+</p>
+
 
 ---
 
