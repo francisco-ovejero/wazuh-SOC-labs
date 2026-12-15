@@ -51,6 +51,24 @@ Para que Wazuh capte y muestre los eventos, se configuró una detección en dos 
 1. Regla `100010`: Identifica cada acceso individual al endpoint `/tracking` mediante `<match>/tracking</match>`.
 2. Regla `100011`: Correlaciona la regla `100010` y dispara una alerta cuando se producen 5 coincidencias en un lapso de 10 segundos.
 
+```xml
+<group name="local,idor_lab,web,">
+
+  <!-- Detecta cada consulta individual al endpoint /tracking -->
+  <rule id="100010" level="3">
+    <match>/tracking</match>
+    <description>Acceso individual al endpoint /tracking detectado</description>
+  </rule>
+
+  <!-- Correlaciona y dispara alerta ante ráfagas de enumeración IDOR -->
+  <rule id="100011" level="10" frequency="5" timeframe="10">
+    <if_matched_sid>100010</if_matched_sid>
+    <description>Posible enumeración IDOR detectada en /tracking</description>
+  </rule>
+
+</group>
+```
+
 Archivo con reglas creadas: [rules/local_rules.xml](https://github.com/francisco-ovejero/wazuh-SOC-labs/blob/main/idor-enumeration-detection/rules/local_rules.xml)
 
 ---
@@ -60,7 +78,7 @@ Al ejecutar `simular_enumeracion.py`, el agente en Windows envía las nuevas lí
 
 ---
 
-## 7. Mitigación
+## 6. Mitigación
 Desde una perspectiva defensiva, la detección en el SIEM acompaña a controles que deben aplicarse en la aplicación y en la capa de acceso:
 * **Autorización a nivel de objeto:** Verificar en el backend que el usuario o sesión solicitante tenga permiso real sobre el código consultado antes de devolver información.
 * **Segundo factor de verificación en consultas públicas**: Exigir que junto al código de seguimiento se ingrese un dato conocido únicamente por el comprador (código postal de entrega o DNI/correo electrónico). Si ambos datos no coinciden, devolver un mensaje genérico sin confirmar si el código existe.
