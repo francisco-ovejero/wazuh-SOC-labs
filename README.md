@@ -14,7 +14,9 @@ Repositorio personal de laboratorios prácticos enfocados en **Ciberseguridad De
   3. Escritura de reglas en Wazuh y validación de alertas en el panel.
   4. Análisis de falsos positivos, tuning y medidas de mitigación.
 
-<img width="800" height="250" alt="Wazuh Dashboard" src="https://github.com/user-attachments/assets/bbb60938-da43-4e71-b426-0ad51c880e08" />
+<p align="center">
+<img width="800" alt="Wazuh Dashboard" src="https://github.com/user-attachments/assets/bbb60938-da43-4e71-b426-0ad51c880e08" />
+</p>
 
 ---
 
