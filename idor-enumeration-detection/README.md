@@ -24,7 +24,7 @@ Las vulnerabilidades **IDOR** (A01:2021 – Broken Access Control | CWE-639) per
     * [/src/simular_enumeracion.py](https://github.com/francisco-ovejero/wazuh-SOC-labs/blob/main/idor-enumeration-detection/src/simular_enumeracion.py)
 
 <p align="center">
-<img width="800" height="350" alt="wazuh-agent state" src="https://github.com/francisco-ovejero/wazuh-SOC-labs/blob/main/idor-enumeration-detection/pictures/wazuh-agent%20state.png" />
+<img width="800"  alt="wazuh-agent state" src="https://github.com/francisco-ovejero/wazuh-SOC-labs/blob/main/idor-enumeration-detection/pictures/wazuh-agent%20state.png" />
 </p>
 
 ---
@@ -79,7 +79,7 @@ Archivo con reglas creadas: [rules/local_rules.xml](https://github.com/francisco
 Al ejecutar `simular_enumeracion.py`, el agente en Windows envía las nuevas líneas de `access.log` al Manager (`192.168.100.40`). Al alcanzarse el umbral de 5 eventos `100010` dentro de 10 segundos, Wazuh genera la alerta `100011` visible en Discover.
 
 <p align="center">
-<img width="800" height="400" alt="100011 log" src="https://github.com/francisco-ovejero/wazuh-SOC-labs/blob/main/idor-enumeration-detection/pictures/100011%20log.png" />
+<img width="800" alt="100011 log" src="https://github.com/francisco-ovejero/wazuh-SOC-labs/blob/main/idor-enumeration-detection/pictures/100011%20log.png" />
 </p>
 
 
@@ -91,4 +91,4 @@ Desde una perspectiva defensiva, la detección en el SIEM acompaña a controles 
 * **Segundo factor de verificación en consultas públicas**: Exigir que junto al código de seguimiento se ingrese un dato conocido únicamente por el comprador (código postal de entrega o DNI/correo electrónico). Si ambos datos no coinciden, devolver un mensaje genérico sin confirmar si el código existe.
 * **Minimización de datos expuestos:** En consultas no autenticadas, ocultar la dirección exacta y el nombre completo del destinatario.
 * **Identificadores no predecibles:** Reemplazar los códigos secuenciales por identificadores de alta entropía.
-* **Rate Limiting:** Implementar límites de solicitudes por minuto por dirección IP y generar alertas ante patrones secuenciales de consulta
+* **Rate Limiting:** Implementar límites de solicitudes por minuto por dirección IP y generar alertas ante patrones secuenciales de consulta.
