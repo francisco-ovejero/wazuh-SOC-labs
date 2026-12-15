@@ -14,6 +14,10 @@ Repositorio personal de laboratorios prácticos enfocados en **Ciberseguridad De
   3. Escritura de reglas en Wazuh y validación de alertas en el panel.
   4. Análisis de falsos positivos, tuning y medidas de mitigación.
 
+<img width="800" height="250" alt="Wazuh Dashboard" src="https://github.com/user-attachments/assets/bbb60938-da43-4e71-b426-0ad51c880e08" />
+
+---
+
 ## 📁 Laboratorios
 
 * **[Detección de Enumeración IDOR](./idor-enumeration-detection/)**: Detección mediante correlación temporal (`frequency` y `timeframe`) sobre accesos repetidos al endpoint `/tracking` a partir de logs generados en Windows.
