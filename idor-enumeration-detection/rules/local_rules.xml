@@ -1,1 +1,15 @@
+<group name="local,idor_lab,web,">
 
+  <!-- Detecta cada consulta individual al endpoint /tracking -->
+  <rule id="100010" level="3">
+    <match>/tracking</match>
+    <description>Acceso individual al endpoint /tracking detectado</description>
+  </rule>
+
+  <!-- Correlaciona y dispara alerta ante ráfagas de enumeración IDOR -->
+  <rule id="100011" level="10" frequency="5" timeframe="10">
+    <if_matched_sid>100010</if_matched_sid>
+    <description>Posible enumeración IDOR detectada en /tracking (múltiples consultas en corto tiempo)</description>
+  </rule>
+
+</group>
